@@ -56,7 +56,7 @@ function Register({ onRegister, switchToLogin, onClose }) {
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <div>
           <label className="block text-sm font-medium text-slate-300 mb-1">
-            Nome Completo 
+            Nome Completo
           </label>
           <input
             type="text"
@@ -99,9 +99,9 @@ function Register({ onRegister, switchToLogin, onClose }) {
             className="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg focus:outline-none focus:border-cyan-500 text-white placeholder-slate-500 transition-colors"
           />
         </div>
-         <div>
+        <div>
           <label className="block text-sm font-medium text-slate-300 mb-1">
-           Confirmar Palavra-passe
+            Confirmar Palavra-passe
           </label>
           <input
             type="password"
@@ -124,7 +124,6 @@ function Register({ onRegister, switchToLogin, onClose }) {
         </button>
       </form>
 
-      {/* Alternar para o modal de Login caso já tenha conta */}
       {switchToLogin && (
         <p className="register-footer-text">
           Já tens conta na plataforma?{' '}

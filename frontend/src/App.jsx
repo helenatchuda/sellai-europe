@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Route, Routes } from 'react-router-dom';
 
 // Módulos de API e Autenticação
 import * as auth from './utils/auth';
@@ -14,18 +15,23 @@ import Pricing from './components/Pricing/Pricing';
 import FAQ from './components/FAQ/FAQ';
 import Footer from './components/Footer/Footer';
 import Login from './components/Login/login';
-import Register from './components/Register/Register';
+import Register from './components/Register/register';
 import Popup from './components/Popup/Popup';
 import AICreatorStudioPage from './components/AICreatorStudioPage/AICreatorStudioPage';
 import AffiliatesPage from './components/Affiliates/AffiliatesPage';
 import AnalyticsPage from './components/Analytics/AnalyticsPage';
 import MultiLanguagePage from './components/MultiLanguagePage/MultiLanguagePage';
+import ProductSearchPage from './components/ProductSearchPage/ProductSearchPage';
+import { searchProducts } from './utils/searchApi';
 function App() {
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [isRegisterOpen, setIsRegisterOpen] = useState(false);
   const [currentUser, setCurrentUser] = useState(null);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [products, setProducts] = useState([]);
+  const [searchResults, setSearchResults] = useState([]);
+  const [searchStatus, setSearchStatus] = useState('idle');
+  const [searchError, setSearchError] = useState('');
 
   // 1. Carregar produtos do backend
   const handleGetProducts = async () => {
@@ -34,6 +40,20 @@ function App() {
       setProducts(data);
     } catch (err) {
       console.error('Erro ao carregar produtos:', err);
+    }
+  };
+
+  const handleSearchProducts = async (query) => {
+    setSearchStatus('loading');
+    setSearchError('');
+    try {
+      const results = await searchProducts(query);
+      setSearchResults(results);
+      setSearchStatus('success');
+    } catch (err) {
+      setSearchResults([]);
+      setSearchError(err.message || 'Não foi possível pesquisar produtos.');
+      setSearchStatus('error');
     }
   };
 
@@ -83,22 +103,6 @@ function App() {
     setIsLoginOpen(true);
   };
 
-  if (window.location.pathname === '/ai-creator-studio') {
-    return <AICreatorStudioPage />;
-  }
-
-  if (window.location.pathname === '/afiliados') {
-    return <AffiliatesPage />;
-  }
-
-  if (window.location.pathname === '/analytics') {
-    return <AnalyticsPage />;
-  }
-
-  if (window.location.pathname === '/multi-idioma-ia') {
-    return <MultiLanguagePage />;
-  }
-
   // 5. Criar Produto (Manual ou via IA)
   const handleAddProduct = async (newProductData) => {
     try {
@@ -110,7 +114,21 @@ function App() {
   };
 
   return (
-    <div className="App min-h-screen bg-[#020b1c] text-slate-100 font-sans antialiased relative">
+    <Routes>
+      <Route path="/ai-creator-studio" element={<AICreatorStudioPage />} />
+      <Route path="/afiliados" element={<AffiliatesPage />} />
+      <Route path="/analytics" element={<AnalyticsPage />} />
+      <Route path="/multi-idioma-ia" element={<MultiLanguagePage />} />
+      <Route path="/pesquisa" element={(
+        <ProductSearchPage
+          products={searchResults}
+          status={searchStatus}
+          error={searchError}
+          onSearch={handleSearchProducts}
+        />
+      )} />
+      <Route path="/" element={(
+        <div className="App min-h-screen bg-[#020b1c] text-slate-100 font-sans antialiased relative">
       <Header
         onOpenLogin={() => setIsLoginOpen(true)}
         onOpenRegister={() => setIsRegisterOpen(true)}
@@ -161,7 +179,10 @@ function App() {
           />
         </Popup>
       )}
-    </div>
+        </div>
+      )} />
+      <Route path="*" element={<main><h1>Página não encontrada</h1><a href="/">Voltar ao início</a></main>} />
+    </Routes>
   );
 }
 

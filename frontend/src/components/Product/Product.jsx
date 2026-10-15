@@ -1,5 +1,6 @@
 
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 export default function Product() {
   const groups = [
@@ -32,6 +33,12 @@ export default function Product() {
     {
       title: 'Crescer',
       features: [
+        {
+          icon: '⌕',
+          title: 'Pesquisar produtos',
+          description: 'Explora um catálogo de produtos atualizado e encontra novas ideias para a tua loja.',
+          href: '/pesquisa',
+        },
         {
           icon: '📊',
           title: 'Analytics de vendas',
@@ -74,9 +81,15 @@ export default function Product() {
                     <div className="product-icon-wrapper">{feature.icon}</div>
                     <h4 className="product-card-title">{feature.title}</h4>
                     <p className="product-card-text">{feature.description}</p>
-                    <a className="product-card-link" href={feature.href}>
-                      Explorar funcionalidade <span aria-hidden="true">→</span>
-                    </a>
+                    {feature.href.startsWith('/') ? (
+                      <Link className="product-card-link" to={feature.href}>
+                        Explorar funcionalidade <span aria-hidden="true">→</span>
+                      </Link>
+                    ) : (
+                      <a className="product-card-link" href={feature.href}>
+                        Explorar funcionalidade <span aria-hidden="true">→</span>
+                      </a>
+                    )}
                   </article>
                 ))}
               </div>
