@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 const LANGUAGES = [
   { code: 'PT', name: 'Português', native: 'Português', quality: 100, source: true },
@@ -113,11 +114,11 @@ export default function MultiLanguagePage() {
   return (
     <main className="multilang-page">
       <header className="multilang-header">
-        <a className="multilang-back" href="/">← Voltar ao início</a>
-        <a className="multilang-brand" href="/" aria-label="SellAI Europe, início">
+        <Link className="multilang-back" to="/">← Voltar ao início</Link>
+        <Link className="multilang-brand" to="/" aria-label="SellAI Europe, início">
           <span className="multilang-brand-mark">S</span>
           <span>SellAI<span className="multilang-brand-accent">Europe</span></span>
-        </a>
+        </Link>
         <span className="multilang-header-label">Estúdio de localização</span>
       </header>
 

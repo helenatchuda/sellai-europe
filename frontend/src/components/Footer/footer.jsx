@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 
 export default function Footer() {
@@ -13,20 +14,15 @@ export default function Footer() {
           
           {/* Marca / Redes Sociais */}
           <div className="footer-brand">
-            <a href="#" className="footer-logo">
+            <Link to="/" className="footer-logo">
               <span className="footer-logo-badge">S</span>
               SellAI<span style={{ color: '#6366F1' }}>.Europe</span>
-            </a>
+            </Link>
 
             <p className="footer-brand-text">
               A plataforma de AI Commerce construída para a Europa.
             </p>
 
-            <div className="footer-socials">
-              <a href="#" className="footer-social-btn">X</a>
-              <a href="#" className="footer-social-btn">LinkedIn</a>
-              <a href="#" className="footer-social-btn">Instagram</a>
-            </div>
           </div>
 
           {/* Colunas de Navegação */}
@@ -34,37 +30,31 @@ export default function Footer() {
             
             {/* Coluna 1: Produto */}
             <div>
-              <h4 className="footer-column-title">PRODUTO</h4>
+              <h4 className="footer-column-title">PLATAFORMA</h4>
               <ul className="footer-links">
-                <li><a href="#funcionalidades" className="footer-link">Funcionalidades</a></li>
-                <li><a href="#ai-creator-studio" className="footer-link">AI Creator Studio</a></li>
-                <li><a href="#afiliados" className="footer-link">Afiliados</a></li>
-                <li><a href="#integracoes" className="footer-link">Integrações</a></li>
-                <li><a href="#precos" className="footer-link">Preços</a></li>
+                <li><Link to="/#produto" className="footer-link">Funcionalidades</Link></li>
+                <li><Link to="/ai-creator-studio" className="footer-link">AI Creator Studio</Link></li>
+                <li><Link to="/afiliados" className="footer-link">Afiliados</Link></li>
+                <li><Link to="/#pagamentos" className="footer-link">Pagamentos</Link></li>
+                <li><Link to="/#precos" className="footer-link">Preços</Link></li>
               </ul>
             </div>
 
-            {/* Coluna 2: Empresa */}
+            {/* Coluna 2: Ferramentas */}
             <div>
-              <h4 className="footer-column-title">EMPRESA</h4>
+              <h4 className="footer-column-title">FERRAMENTAS</h4>
               <ul className="footer-links">
-                <li><a href="#sobre" className="footer-link">Sobre nós</a></li>
-                <li><a href="#blog" className="footer-link">Blog</a></li>
-                <li><a href="#carreiras" className="footer-link">Carreiras</a></li>
-                <li><a href="#contacto" className="footer-link">Contacto</a></li>
-                <li><a href="#imprensa" className="footer-link">Imprensa</a></li>
+                <li><Link to="/pesquisa" className="footer-link">Pesquisar produtos</Link></li>
+                <li><Link to="/analytics" className="footer-link">Analytics</Link></li>
+                <li><Link to="/multi-idioma-ia" className="footer-link">Multi-idioma</Link></li>
+                <li><Link to="/#faq" className="footer-link">Perguntas frequentes</Link></li>
               </ul>
             </div>
 
-            {/* Coluna 3: Legal */}
             <div>
-              <h4 className="footer-column-title">LEGAL</h4>
+              <h4 className="footer-column-title">CONTACTO</h4>
               <ul className="footer-links">
-                <li><a href="#privacidade" className="footer-link">Política de Privacidade</a></li>
-                <li><a href="#termos" className="footer-link">Termos de Serviço</a></li>
-                <li><a href="#cookies" className="footer-link">Política de Cookies</a></li>
-                <li><a href="#rgpd" className="footer-link">RGPD</a></li>
-                <li><a href="#dpa" className="footer-link">DPA</a></li>
+                <li><a href="mailto:suporte@sellai.eu" className="footer-link">suporte@sellai.eu</a></li>
               </ul>
             </div>
 
@@ -77,13 +67,6 @@ export default function Footer() {
             © {currentYear} SellAI Europe, Lda. Feito em Portugal 🇵🇹
           </p>
 
-          <div className="footer-languages">
-            <button className="footer-lang-btn active">PT</button>
-            <button className="footer-lang-btn">ES</button>
-            <button className="footer-lang-btn">FR</button>
-            <button className="footer-lang-btn">DE</button>
-            <button className="footer-lang-btn">IT</button>
-          </div>
         </div>
 
       </div>

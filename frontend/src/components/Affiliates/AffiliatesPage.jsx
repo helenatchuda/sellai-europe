@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import '../../blocks/affiliates.css';
 import {
   ArrowLeft,
@@ -66,10 +67,10 @@ export default function AffiliatesPage() {
   return (
     <main className="affiliate-page">
       <div className="affiliate-shell">
-        <a className="affiliate-back-link" href="/">
+        <Link className="affiliate-back-link" to="/">
           <ArrowLeft size={16} aria-hidden="true" />
           SellAI Europe
-        </a>
+        </Link>
 
         <header className="affiliate-header">
           <span className="affiliate-badge"><Handshake size={15} aria-hidden="true" /> Afiliados</span>

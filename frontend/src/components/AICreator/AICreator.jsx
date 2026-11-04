@@ -1,6 +1,6 @@
 import React from 'react';
 
-export default function AICreator() {
+export default function AICreator({ onOpenRegister }) {
   const steps = [
     {
       number: '01',
@@ -78,7 +78,7 @@ export default function AICreator() {
             ))}
           </div>
 
-          <button className="creator-btn">
+          <button className="creator-btn" type="button" onClick={onOpenRegister}>
             Experimentar gratuitamente &rarr;
           </button>
         </div>

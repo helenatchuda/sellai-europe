@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
   BarChart3,
@@ -85,9 +86,9 @@ export default function AnalyticsPage() {
   return (
     <main className="analytics-page">
       <nav className="analytics-topbar" aria-label="Navegação principal">
-        <a href="/" className="analytics-back-link"><ArrowLeft size={16} aria-hidden="true" /> Voltar</a>
+        <Link to="/" className="analytics-back-link"><ArrowLeft size={16} aria-hidden="true" /> Voltar</Link>
         <span className="analytics-topbar-divider" />
-        <a href="/" className="analytics-brand"><span className="analytics-logo">S</span>SellAI.Europe</a>
+        <Link to="/" className="analytics-brand"><span className="analytics-logo">S</span>SellAI.Europe</Link>
         <span className="analytics-topbar-divider" />
         <span className="analytics-page-name">Analytics de Vendas</span>
       </nav>

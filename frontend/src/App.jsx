@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { Link, Route, Routes, useLocation } from 'react-router-dom';
 
 // Módulos de API e Autenticação
 import * as auth from './utils/auth';
@@ -24,6 +24,7 @@ import MultiLanguagePage from './components/MultiLanguagePage/MultiLanguagePage'
 import ProductSearchPage from './components/ProductSearchPage/ProductSearchPage';
 import { searchProducts } from './utils/searchApi';
 function App() {
+  const location = useLocation();
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [isRegisterOpen, setIsRegisterOpen] = useState(false);
   const [currentUser, setCurrentUser] = useState(null);
@@ -32,6 +33,11 @@ function App() {
   const [searchResults, setSearchResults] = useState([]);
   const [searchStatus, setSearchStatus] = useState('idle');
   const [searchError, setSearchError] = useState('');
+
+  useEffect(() => {
+    if (!location.hash) return;
+    document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }, [location.hash, location.pathname]);
 
   // 1. Carregar produtos do backend
   const handleGetProducts = async () => {
@@ -145,7 +151,7 @@ function App() {
           onAddProduct={handleAddProduct}
         />
 
-        <AICreator onAddProduct={handleAddProduct} />
+        <AICreator onOpenRegister={() => setIsRegisterOpen(true)} />
         <WhyEurope />
         <Pricing onOpenRegister={() => setIsRegisterOpen(true)} />
         <FAQ />
@@ -181,7 +187,7 @@ function App() {
       )}
         </div>
       )} />
-      <Route path="*" element={<main><h1>Página não encontrada</h1><a href="/">Voltar ao início</a></main>} />
+      <Route path="*" element={<main><h1>Página não encontrada</h1><Link to="/">Voltar ao início</Link></main>} />
     </Routes>
   );
 }

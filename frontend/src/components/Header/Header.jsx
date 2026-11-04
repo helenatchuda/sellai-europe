@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { Link } from 'react-router-dom';
 
 function Header({ onOpenLogin, onOpenRegister }) {
   const [scrolled, setScrolled] = useState(false);
@@ -33,10 +34,10 @@ function Header({ onOpenLogin, onOpenRegister }) {
   return (
     <header className={`navbar ${scrolled ? "scrolled" : ""}`}>
       <div className="navbar-container">
-        <a href="/" className="web_site" aria-label="SellAI Europe home">
+        <Link to="/" className="web_site" aria-label="SellAI Europe home">
           <span className="logo-mark">S</span>
           <span className="logo-text">SellAI<span>Europe</span></span>
-        </a>
+        </Link>
 
         <nav className="navbar-links">
           <a href="#produto">Funcionalidades</a>

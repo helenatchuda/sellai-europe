@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 const EXAMPLES = [
   "Curso de inglês para profissionais B2",
@@ -53,7 +54,7 @@ export default function AICreatorStudioPage() {
       {/* Navbar Superior */}
       <header className="studio-header">
         <div className="studio-nav-left">
-          <a href="/" className="studio-back-link">← Voltar</a>
+          <Link to="/" className="studio-back-link">← Voltar</Link>
           <span className="studio-divider">|</span>
           <div className="studio-brand">
             <span className="studio-logo-badge">S</span>

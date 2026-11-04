@@ -5,6 +5,7 @@ function Register({ onRegister, switchToLogin, onClose }) {
     name: '',
     email: '',
     password: '',
+    confirmPassword: '',
   });
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
@@ -24,6 +25,12 @@ function Register({ onRegister, switchToLogin, onClose }) {
     e.preventDefault();
     setIsLoading(true);
     setErrorMessage('');
+
+    if (formData.password !== formData.confirmPassword) {
+      setErrorMessage('As palavras-passe não coincidem.');
+      setIsLoading(false);
+      return;
+    }
 
     try {
       await onRegister(formData);
@@ -55,11 +62,12 @@ function Register({ onRegister, switchToLogin, onClose }) {
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <div>
-          <label className="block text-sm font-medium text-slate-300 mb-1">
+          <label htmlFor="register-name" className="block text-sm font-medium text-slate-300 mb-1">
             Nome Completo
           </label>
           <input
             type="text"
+            id="register-name"
             name="name"
             required
             placeholder="Ana Silva"
@@ -70,11 +78,12 @@ function Register({ onRegister, switchToLogin, onClose }) {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-300 mb-1">
+          <label htmlFor="register-email" className="block text-sm font-medium text-slate-300 mb-1">
             E-mail
           </label>
           <input
             type="email"
+            id="register-email"
             name="email"
             required
             placeholder="criador@exemplo.pt"
@@ -85,11 +94,12 @@ function Register({ onRegister, switchToLogin, onClose }) {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-300 mb-1">
+          <label htmlFor="register-password" className="block text-sm font-medium text-slate-300 mb-1">
             Palavra-passe
           </label>
           <input
             type="password"
+            id="register-password"
             name="password"
             required
             minLength={6}
@@ -100,16 +110,17 @@ function Register({ onRegister, switchToLogin, onClose }) {
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-slate-300 mb-1">
+          <label htmlFor="register-confirm-password" className="block text-sm font-medium text-slate-300 mb-1">
             Confirmar Palavra-passe
           </label>
           <input
             type="password"
+            id="register-confirm-password"
             name="confirmPassword"
             required
             minLength={6}
             placeholder="Mínimo 6 caracteres"
-            value={formData.password}
+            value={formData.confirmPassword}
             onChange={handleChange}
             className="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg focus:outline-none focus:border-cyan-500 text-white placeholder-slate-500 transition-colors"
           />
